@@ -1,0 +1,14 @@
+name: Local Medical RAG Eval
+on: [push] # Runs every time you push code to GitHub
+
+jobs:
+  evaluate:
+    runs-on: self-hosted # Tells GitHub to use your laptop
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Run AI-300 Evaluation
+        run: |
+          # Use your local environment to run the script
+          .\venv\Scripts\python.exe eval.py

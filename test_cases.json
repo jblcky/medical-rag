@@ -1,0 +1,20 @@
+[
+  {
+    "id": "TC_001",
+    "patient_symptoms": "I have oily skin and many blackheads on my nose, but no red bumps.",
+    "visual_description": "Multiple open and closed comedones on the nasal bridge and alae. No inflammatory papules or pustules visible.",
+    "ground_truth": "Diagnosis: Comedonal Acne (Mild). Recommended treatment: Topical retinoids (e.g., Adapalene) as first-line therapy to normalize keratinization."
+  },
+  {
+    "id": "TC_002",
+    "patient_symptoms": "My face is very red and painful with several large, deep lumps.",
+    "visual_description": "Presence of multiple inflammatory nodules and cysts (>5mm) with significant erythema and scarring potential.",
+    "ground_truth": "Diagnosis: Severe Nodular/Cystic Acne. Recommended treatment: Oral Isotretinoin is strongly recommended for severe, scarring, or treatment-resistant acne."
+  },
+  {
+    "id": "TC_003",
+    "patient_symptoms": "I have small red pimples and some white-headed spots on my cheeks.",
+    "visual_description": "Scattered inflammatory papules and pustules. Moderate involvement of the malar region.",
+    "ground_truth": "Diagnosis: Mild to Moderate Inflammatory Acne. Recommended treatment: Combination therapy including Benzoyl Peroxide and a topical antibiotic or retinoid."
+  }
+]
