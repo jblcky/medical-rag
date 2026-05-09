@@ -55,3 +55,15 @@ python eval.py
 The system is evaluated against a Golden Dataset (test_cases.json) to ensure medical safety.
 Average Groundedness Score: 2.7 / 5.0
 Strategy: Automated auditing using Phi-3.5 to verify that all diagnostic advice is strictly present in the source PDF.
+
+
+### 🧠 Technical Decision Log
+
+| Decision | Selection | Reasoning |
+| :--- | :--- | :--- |
+| **LLM (Reasoning)** | **Phi-4 (14B)** | High reasoning density for clinical logic on CPU. |
+| **VLM (Vision)** | **Moondream** | Verbalizes photos into text for search compatibility. |
+| **Chunk Size** | **1000 Chars** | Ensures clinical rules (150-200 words) stay intact. |
+| **Chunk Overlap** | **100 Chars** | 10% overlap prevents "sentence shredding" of medical context. |
+| **Embedding** | **all-MiniLM-L6-v2** | Lightweight, fast CPU-based similarity search. |
+| **Eval Judge** | **Phi-3.5 Mini** | Acts as an independent auditor to prevent "self-grading." |
