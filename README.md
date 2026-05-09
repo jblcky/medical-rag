@@ -61,9 +61,9 @@ Strategy: Automated auditing using Phi-3.5 to verify that all diagnostic advice 
 
 | Decision | Selection | Reasoning |
 | :--- | :--- | :--- |
-| **LLM (Reasoning)** | **Phi-4 (14B)** | High reasoning density for clinical logic on CPU. |
-| **VLM (Vision)** | **Moondream** | Verbalizes photos into text for search compatibility. |
-| **Chunk Size** | **1000 Chars** | Ensures clinical rules (150-200 words) stay intact. |
-| **Chunk Overlap** | **100 Chars** | 10% overlap prevents "sentence shredding" of medical context. |
-| **Embedding** | **all-MiniLM-L6-v2** | Lightweight, fast CPU-based similarity search. |
-| **Eval Judge** | **Phi-3.5 Mini** | Acts as an independent auditor to prevent "self-grading." |
+| **LLM (Reasoning)** | **Phi-4 (14B)** | Chosen for its high Reasoning Density. Despite being a "small" model, its performance on clinical logic and complex "if-then" medical instructions rivals much larger models while staying CPU-efficient. |
+| **VLM (Vision)** | **Moondream** | A tiny but powerful Vision-Language Model. It was used to "verbalize" patient photos into clinical text, allowing a text-only vector database to effectively "search" image content. |
+| **Chunk Size** | **1000 Chars** | Optimized for Semantic Completeness. Medical guidelines typically define a condition or drug protocol within 150-200 words. This size ensures a full clinical rule stays in one piece. |
+| **Chunk Overlap** | **100 Chars** | Provides Contextual Insurance. A 10% overlap prevents "sentence shredding," ensuring that critical "if/then" boundaries are not lost between two data chunks. |
+| **Embedding** | **all-MiniLM-L6-v2** | Selected for Latency vs. Accuracy. It is a lightweight, 384-dimensional model that provides fast similarity searches on a standard laptop CPU without sacrificing medical retrieval quality. |
+| **Eval Judge** | **Phi-3.5 Mini** | Used as an Independent Auditor. By using a different model for evaluation, we ensure the judge isn't "grading its own homework," providing a more objective Groundedness score. |
